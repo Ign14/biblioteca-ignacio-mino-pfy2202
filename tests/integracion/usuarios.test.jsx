@@ -11,6 +11,9 @@ describe('usuarios y sus préstamos', () => {
     const camila = screen.getByRole('link', { name: /Camila Fuentes/ })
     expect(camila).toHaveTextContent('3 libros prestados')
     expect(camila).toHaveTextContent('1 vencido')
+    const libros = within(screen.getByRole('list', { name: 'Libros prestados a Camila Fuentes' }))
+    expect(libros.getAllByRole('listitem')).toHaveLength(3)
+    expect(libros.getByText('Cien años de soledad')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Joaquín Vargas/ })).toHaveTextContent('Sin préstamos')
   })
 

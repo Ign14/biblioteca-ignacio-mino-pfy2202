@@ -199,6 +199,32 @@ describe('usuarios', () => {
     expect(enlace).toHaveTextContent('FM')
   })
 
+  test('TarjetaUsuario lista los libros prestados con su fecha de devolución', () => {
+    const usuario = {
+      id: 'U01',
+      nombre: 'Camila Fuentes',
+      email: 'c@ejemplo.cl',
+      tipo: 'Estudiante',
+      prestamosActivos: 2,
+      prestamosVencidos: 1,
+      librosPrestados: [
+        { id: 'L001', titulo: 'Cien años de soledad', fechaDevolucion: '2026-12-20', vencido: false },
+        { id: 'L002', titulo: 'Rayuela', fechaDevolucion: '2026-12-04', vencido: true },
+      ],
+    }
+    renderConRouter(
+      <ul>
+        <TarjetaUsuario usuario={usuario} />
+      </ul>,
+    )
+    const libros = within(
+      screen.getByRole('list', { name: 'Libros prestados a Camila Fuentes' }),
+    ).getAllByRole('listitem')
+    expect(libros).toHaveLength(2)
+    expect(libros[0]).toHaveTextContent('Cien años de soledadhasta 20 dic 2026')
+    expect(libros[1]).toHaveTextContent('Rayuelavencido 4 dic 2026')
+  })
+
   test('TarjetaUsuario sin préstamos', () => {
     const usuario = {
       id: 'U12',

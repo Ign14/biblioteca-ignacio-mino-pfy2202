@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { iniciales, plural } from '../../utils/formato.js'
+import { formatearFecha, iniciales, plural } from '../../utils/formato.js'
 import { Insignia } from '../ui/ui.jsx'
 
 export function Avatar({ nombre, grande = false }) {
@@ -15,9 +15,9 @@ export function Avatar({ nombre, grande = false }) {
   )
 }
 
-/** Usuario de la lista: toda la tarjeta enlaza a su detalle de préstamos. */
+/** Usuario de la lista con los libros que tiene prestados. Toda la tarjeta enlaza a su detalle. */
 export default function TarjetaUsuario({ usuario }) {
-  const { id, nombre, email, tipo, prestamosActivos, prestamosVencidos } = usuario
+  const { id, nombre, email, tipo, prestamosActivos, prestamosVencidos, librosPrestados = [] } = usuario
   return (
     <li>
       <Link
@@ -40,6 +40,23 @@ export default function TarjetaUsuario({ usuario }) {
               <Insignia tono="alerta">{plural(prestamosVencidos, 'vencido', 'vencidos')}</Insignia>
             )}
           </div>
+          {librosPrestados.length > 0 && (
+            <ul
+              className="mt-3 space-y-1 border-t border-papel-100 pt-3"
+              aria-label={`Libros prestados a ${nombre}`}
+            >
+              {librosPrestados.map((libro) => (
+                <li key={libro.id} className="flex items-baseline justify-between gap-2 text-sm">
+                  <span className="min-w-0 truncate text-tinta-900">{libro.titulo}</span>
+                  <span
+                    className={`shrink-0 text-xs ${libro.vencido ? 'font-semibold text-terracota-600' : 'text-tinta-500'}`}
+                  >
+                    {libro.vencido ? 'vencido' : 'hasta'} {formatearFecha(libro.fechaDevolucion)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </Link>
     </li>

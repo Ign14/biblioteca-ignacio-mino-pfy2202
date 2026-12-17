@@ -7,6 +7,8 @@ describe('Lista de usuarios', () => {
     cy.contains('[data-cy=tarjeta-usuario]', 'Camila Fuentes').within(() => {
       cy.contains('3 libros prestados')
       cy.contains('1 vencido')
+      cy.get('ul[aria-label="Libros prestados a Camila Fuentes"] li').should('have.length', 3)
+      cy.contains('Cien años de soledad')
     })
     cy.contains('[data-cy=tarjeta-usuario]', 'Joaquín Vargas').contains('Sin préstamos')
   })

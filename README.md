@@ -27,7 +27,7 @@ Sistema web para la biblioteca **«Lecturas para Todos»**. Permite ver qué lib
 
 **Usuarios y libros prestados** (`/usuarios` y `/usuarios/:id`)
 
-- Lista de usuarios con la cantidad de libros que tienen prestados y cuántos están vencidos.
+- Lista de usuarios con **los libros que tiene prestados cada uno** y su fecha de devolución, marcando los vencidos.
 - Búsqueda por nombre o correo (sin importar tildes ni mayúsculas) y filtro: todos, con libros prestados o con préstamos vencidos.
 - Detalle de cada usuario: nombre, tipo, correo y sus préstamos con **título, autor, ISBN, fecha de préstamo y fecha de devolución**. Separa los libros prestados del historial de préstamos ya devueltos, y marca cada préstamo como _Al día_, _Vencido_ o _Devuelto_.
 
@@ -78,7 +78,7 @@ El backend se simula con **[MSW](https://mswjs.io)**. Los mismos handlers (`src/
 | Tipo    | Operación                                       | Respuesta                                                                                                                                                  |
 | ------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | REST    | `GET /api/resumen`                              | Totales: títulos, copias, copias prestadas, usuarios con préstamos, préstamos vencidos y fecha de los datos                                                |
-| REST    | `GET /api/usuarios`                             | `[{ id, nombre, email, tipo, socioDesde, prestamosActivos, prestamosVencidos }]`                                                                           |
+| REST    | `GET /api/usuarios`                             | `[{ id, nombre, email, tipo, prestamosActivos, prestamosVencidos, librosPrestados: [{ titulo, fechaDevolucion, vencido }] }]`                              |
 | REST    | `GET /api/usuarios/:id`                         | Usuario con `prestamos: [{ libro { titulo, autor, isbn, genero }, fechaPrestamo, fechaDevolucion, fechaEntrega, estado }]`; 404 si no existe               |
 | GraphQL | `query Generos`                                 | `generos { nombre totalLibros }`                                                                                                                           |
 | GraphQL | `query Catalogo($genero: String, $limite: Int)` | `catalogo { genero total libros { titulo autor isbn copiasPrestadas copiasDisponibles prestamosActivos { usuario { nombre } fechaDevolucion vencido } } }` |
@@ -153,7 +153,7 @@ cypress/e2e/        # 01-navegacion, 02-usuarios, 03-prestamos-usuario, 04-libro
 
 | Tipo                             | Resultado                                                          |
 | -------------------------------- | ------------------------------------------------------------------ |
-| **Jest + React Testing Library** | 75 pruebas en 9 archivos, todas aprobadas                          |
+| **Jest + React Testing Library** | 76 pruebas en 9 archivos, todas aprobadas                          |
 | Cobertura unitaria               | **100 % sentencias · 100 % funciones · 100 % líneas · 97 % ramas** |
 | **Cypress** (end-to-end)         | 19 pruebas en 5 archivos, todas aprobadas                          |
 | Cobertura E2E                    | **98 % sentencias · 99 % funciones · 99 % líneas**                 |

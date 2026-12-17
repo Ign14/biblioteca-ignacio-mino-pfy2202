@@ -33,8 +33,13 @@ describe('API REST', () => {
       socioDesde: expect.any(String),
       prestamosActivos: 3,
       prestamosVencidos: 1,
+      librosPrestados: expect.arrayContaining([
+        { id: 'L001', titulo: 'Cien años de soledad', fechaDevolucion: expect.any(String), vencido: false },
+      ]),
     })
-    expect(usuarios.find((u) => u.id === 'U12').prestamosActivos).toBe(0)
+    expect(usuarios[0].librosPrestados).toHaveLength(3)
+    expect(usuarios[0].librosPrestados.filter((l) => l.vencido)).toHaveLength(1)
+    expect(usuarios.find((u) => u.id === 'U12')).toMatchObject({ prestamosActivos: 0, librosPrestados: [] })
   })
 
   test('detalle de usuario: libro (título, autor, ISBN) y fechas de préstamo y devolución', async () => {

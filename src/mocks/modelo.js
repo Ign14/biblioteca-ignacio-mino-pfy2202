@@ -40,6 +40,13 @@ export function listaUsuarios() {
       ...u,
       prestamosActivos: enCurso.length,
       prestamosVencidos: enCurso.filter((p) => estadoPrestamo(p) === 'vencido').length,
+      // Libros que tiene hoy en préstamo (resumen para la lista; el detalle trae ISBN y fechas)
+      librosPrestados: enCurso.map((p) => ({
+        id: p.libroId,
+        titulo: buscarLibro(p.libroId).titulo,
+        fechaDevolucion: p.fechaDevolucion,
+        vencido: estadoPrestamo(p) === 'vencido',
+      })),
     }
   })
 }
