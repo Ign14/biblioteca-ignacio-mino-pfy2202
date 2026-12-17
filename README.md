@@ -11,6 +11,7 @@ Sistema web para la biblioteca **«Lecturas para Todos»**. Permite ver qué lib
 > **Autor:** Ignacio Miño Astorga
 
 🔗 **Sitio publicado:** https://ign14.github.io/biblioteca-ignacio-mino-pfy2202/
+📄 **Documento de entrega con capturas:** [docs/Ignacio_Mino_Astorga_PFY2202_EFT_Semana9_Documento.pdf](docs/Ignacio_Mino_Astorga_PFY2202_EFT_Semana9_Documento.pdf)
 
 | Inicio (REST + GraphQL)             | Libros por género (GraphQL)                          |
 | ----------------------------------- | ---------------------------------------------------- |
