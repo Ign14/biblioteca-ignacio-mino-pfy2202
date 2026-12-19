@@ -1,0 +1,11 @@
+{
+  "report-dir": "coverage-e2e",
+  "reporter": ["text", "text-summary", "html", "lcov"],
+  "include": ["src/**/*.{js,jsx}"],
+  "exclude": ["src/mocks/**", "src/main.jsx", "**/*.test.*"],
+  "check-coverage": true,
+  "statements": 50,
+  "branches": 50,
+  "functions": 50,
+  "lines": 50
+}

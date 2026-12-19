@@ -1,0 +1,8 @@
+dist
+coverage
+coverage-e2e
+.nyc_output
+public/mockServiceWorker.js
+package-lock.json
+cypress/screenshots
+cypress/videos

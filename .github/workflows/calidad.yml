@@ -1,0 +1,45 @@
+name: Calidad
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  unitarias:
+    name: Lint + pruebas unitarias (Jest/RTL/MSW)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run test:coverage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cobertura-unitarias
+          path: coverage/
+
+  e2e:
+    name: E2E con cobertura (Cypress)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - uses: cypress-io/github-action@v6
+        with:
+          build: npm run build:cobertura
+          start: npm run preview
+          wait-on: 'http://localhost:4173'
+      - run: npx nyc report && npx nyc check-coverage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cobertura-e2e
+          path: coverage-e2e/
