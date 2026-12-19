@@ -10,16 +10,16 @@ jobs:
     name: Lint + pruebas unitarias (Jest/RTL/MSW)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - run: npm ci
       - run: npm run lint
       - run: npm run format:check
       - run: npm run test:coverage
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: cobertura-unitarias
           path: coverage/
@@ -28,18 +28,16 @@ jobs:
     name: E2E con cobertura (Cypress)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
-      - uses: cypress-io/github-action@v6
-        with:
-          build: npm run build:cobertura
-          start: npm run preview
-          wait-on: 'http://127.0.0.1:4173'
-      - run: npx nyc report && npx nyc check-coverage
-      - uses: actions/upload-artifact@v4
+      - run: npm ci
+      # Build instrumentado + servidor de preview + Cypress + reporte nyc (mismo comando que en local)
+      - run: npm run e2e:cobertura
+      - uses: actions/upload-artifact@v5
+        if: always()
         with:
           name: cobertura-e2e
           path: coverage-e2e/
