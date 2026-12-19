@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview --port 4173 --strictPort",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
@@ -17,11 +17,11 @@
     "test:coverage": "jest --coverage",
     "cy:open": "cypress open",
     "cy:run": "cypress run",
-    "e2e": "npm run build && start-server-and-test preview http://localhost:4173 cy:run",
+    "e2e": "npm run build && start-server-and-test preview http://127.0.0.1:4173 cy:run",
     "quality": "npm run lint && npm run format:check && npm run test:coverage && npm run e2e:cobertura",
     "deploy": "npm run build && node scripts/deploy.mjs",
     "build:cobertura": "cross-env VITE_COBERTURA=true vite build",
-    "e2e:cobertura": "npm run build:cobertura && start-server-and-test preview http://localhost:4173 cy:run && nyc report && nyc check-coverage"
+    "e2e:cobertura": "npm run build:cobertura && start-server-and-test preview http://127.0.0.1:4173 cy:run && nyc report && nyc check-coverage"
   },
   "dependencies": {
     "graphql": "^16.11.0",

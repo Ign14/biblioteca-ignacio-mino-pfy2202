@@ -3,7 +3,7 @@ import coberturaCypress from '@cypress/code-coverage/task.js'
 
 export default defineConfig({
   e2e: {
-    baseUrl: 'http://localhost:4173',
+    baseUrl: 'http://127.0.0.1:4173', // IPv4 explícito: en GitHub Actions «localhost» puede resolver a IPv6
     specPattern: 'cypress/e2e/**/*.cy.js',
     supportFile: 'cypress/support/e2e.js',
     viewportWidth: 1280,
